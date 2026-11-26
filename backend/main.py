@@ -963,6 +963,7 @@ def submit_guess(game_id: UUID, body: GuessInput, db: DB, user: User):
 
             if journey is not None and journey.status == "active":
                 if game.status == "won":
+    # Thắng ở Level 5 thì hoàn thành Journey
                     if game.difficulty == 5:
                         journey.status = "completed"
                         journey.current_level = 5
@@ -976,9 +977,84 @@ def submit_guess(game_id: UUID, body: GuessInput, db: DB, user: User):
                         }, event_at=now)
 
                     else:
-                        journey.current_level = game.difficulty
-                        journey.can_select_level = False
-                        journey.transition_reason = "win_maintain_level"
+                        # Tìm lần gần nhất Journey đã tăng hoặc giảm Level
+                        last_reset_at = db.scalar(
+                            select(Event.event_at)
+                            .join(Game, Event.game_id == Game.id)
+                            .where(
+                                Game.journey_id == journey.id,
+                                Event.event_type.in_([
+                                    "journey_level_advanced",
+                                    "journey_level_decreased",
+                                    "journey_minimum_level_reached",
+                                ]),
+                            )
+                            .order_by(Event.event_at.desc())
+                            .limit(1)
+                        )
+
+                        # Lấy 2 ván hoàn thành gần nhất trước ván hiện tại
+                        previous_query = (
+                            select(
+                                Game.status,
+                                func.count(Guess.id).label("guess_count"),
+                            )
+                            .outerjoin(Guess, Guess.game_id == Game.id)
+                            .where(
+                                Game.journey_id == journey.id,
+                                Game.status.in_(["won", "lost"]),
+                                Game.ended_at.is_not(None),
+                                Game.ended_at < now,
+                            )
+                        )
+
+                        if last_reset_at is not None:
+                            previous_query = previous_query.where(
+                                Game.ended_at > last_reset_at
+                            )
+
+                        previous_games = db.execute(
+                            previous_query
+                            .group_by(Game.id, Game.status, Game.ended_at)
+                            .order_by(Game.ended_at.desc())
+                            .limit(2)
+                        ).all()
+
+                        # Kiểm tra 3 trận thắng liên tiếp, mỗi trận tối đa 3 lượt đoán
+                        current_fast_win = guess.guess_index <= 3
+
+                        previous_two_fast_wins = (
+                            len(previous_games) == 2
+                            and all(
+                                row.status == "won" and row.guess_count <= 3
+                                for row in previous_games
+                            )
+                        )
+
+                        three_consecutive_fast_wins = (
+                            current_fast_win and previous_two_fast_wins
+                        )
+
+                        if three_consecutive_fast_wins:
+                            previous_level = journey.current_level
+                            next_level = previous_level + 1
+
+                            journey.current_level = next_level
+                            journey.can_select_level = False
+                            journey.transition_reason = "win_progression"
+
+                            event(db, game, "journey_level_advanced", {
+                                "journey_id": str(journey.id),
+                                "previous_level": previous_level,
+                                "next_level": next_level,
+                                "consecutive_fast_wins": 3,
+                            }, event_at=now)
+
+                        else:
+                            # Chưa đủ 3 trận thắng nhanh liên tiếp: giữ nguyên Level
+                            journey.can_select_level = False
+                            journey.transition_reason = "win_maintain_level"
+
 
                 else:
                     last_reset_at = db.scalar(
