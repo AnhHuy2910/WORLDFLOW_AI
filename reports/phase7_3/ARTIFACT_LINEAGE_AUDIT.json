@@ -1,0 +1,483 @@
+{
+  "artifact": {
+    "artifact_modified_at_utc": "2026-11-18T06:21:48.478704+00:00",
+    "centroids_standardized_space": [
+      [
+        0.5317888587910437,
+        -0.257971328162911,
+        -0.38284262781495004,
+        -0.5954246559490473,
+        -0.5295609172371364
+      ],
+      [
+        -1.1073260782856937,
+        0.9841166880635684,
+        0.03468684578684882,
+        1.041771567679755,
+        -0.114673940171753
+      ],
+      [
+        0.31647847145906877,
+        -0.6703118882782219,
+        0.6537955974735559,
+        -0.12534118622207044,
+        1.0924209058158993
+      ]
+    ],
+    "cluster_count": 3,
+    "feature_count": 5,
+    "feature_order": [
+      "win_rate",
+      "avg_guesses",
+      "guess_variability",
+      "avg_guess_time_ms",
+      "hint_game_rate"
+    ],
+    "missing_lineage": [
+      "training input content SHA-256 in artifact metadata",
+      "input manifest or immutable snapshot identifier",
+      "training run timestamp/code revision tied to input hash"
+    ],
+    "path": "artifacts/wordflow_personalization_v2.joblib",
+    "scaler_mean": [
+      0.8299212598425196,
+      4.360892388451443,
+      1.2107357973909687,
+      157298.64391951007,
+      0.20551181102362207
+    ],
+    "scaler_scale": [
+      0.15231285697016125,
+      0.48555862946247424,
+      0.2276738112939774,
+      20792.26020552902,
+      0.18947659082172555
+    ],
+    "sha256": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+    "stored_training_inertia": 1132.701551132489,
+    "stored_training_silhouette": 0.2270300970054841,
+    "training_metadata": {
+      "algorithm": "KMeans",
+      "n_clusters": 3,
+      "n_rows": 381,
+      "random_state": 42,
+      "silhouette_score": 0.2270300970054841,
+      "source": "artifacts\\personalization_evaluation\\window_predictions.csv"
+    },
+    "training_source_candidate": {
+      "artifact_records_training_input_sha256": false,
+      "candidate_found": true,
+      "candidate_modified_at_utc": "2026-11-18T05:36:59.080765+00:00",
+      "candidate_sha256": "1bdc0c6fa9a69e8aff11a2b4874d09b1f0f1dc970e4f573d19c7612e8cf1bb4d",
+      "contains_direct_identifier_columns": true,
+      "feature_columns_match_order": true,
+      "format": "csv",
+      "has_related_manifest": false,
+      "lineage_reason": "Artifact records a source path and row count, but no input content hash or related manifest.",
+      "lineage_status": "UNVERIFIED",
+      "metadata_source_path": "artifacts\\personalization_evaluation\\window_predictions.csv",
+      "non_identifier_columns": [
+        "window_start",
+        "window_end",
+        "cluster",
+        "stable_cluster",
+        "behavior_role",
+        "policy",
+        "hint_strategy",
+        "difficulty_change",
+        "win_rate",
+        "avg_guesses",
+        "guess_variability",
+        "avg_guess_time_ms",
+        "hint_game_rate",
+        "avg_difficulty",
+        "difficulty_variability"
+      ],
+      "provenance_columns_present": false,
+      "row_count": 381
+    },
+    "version": "2.0.0"
+  },
+  "artifact_modified": false,
+  "artifact_sha256_after": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "artifact_sha256_before": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "audit_status": "PARTIAL",
+  "data_availability_matrix": [
+    {
+      "elapsed_time": "Feature columns exist; source provenance not verified",
+      "hint_usage": "Feature column exists; source provenance not verified",
+      "provenance": "UNKNOWN / UNVERIFIED exact artifact lineage",
+      "source": "Artifact training-source candidate CSV",
+      "suitable_for_kmeans_evaluation": "NO \u2014 lineage unverified; direct identifiers are present in source schema"
+    },
+    {
+      "elapsed_time": "NOT AVAILABLE: export has no per-guess elapsed_ms",
+      "hint_usage": "Available aggregate; 0 nonzero games / 5000",
+      "provenance": "VERIFIED SYNTHETIC; observed policy marker synthetic-v1",
+      "source": "data/synthetic_raw_01/games.parquet",
+      "suitable_for_kmeans_evaluation": "NO \u2014 Synthetic V1, no elapsed signal, no V2.1 provenance"
+    },
+    {
+      "elapsed_time": "NOT AVAILABLE: export has no per-guess elapsed_ms",
+      "hint_usage": "Available aggregate; 1000 nonzero games / 5000",
+      "provenance": "VERIFIED SYNTHETIC; exact cohort UNKNOWN (path/metadata do not establish V2.1; policy marker is synthetic-v1)",
+      "source": "data/synthetic_raw_02/games.parquet",
+      "suitable_for_kmeans_evaluation": "NO \u2014 not verified as the artifact's V2.1 cohort; no elapsed signal"
+    },
+    {
+      "elapsed_time": "NOT AVAILABLE: source export omitted per-guess elapsed_ms",
+      "hint_usage": "Present but zero in source and clean output; 0 nonzero games / 5000",
+      "provenance": "VERIFIED SYNTHETIC; exact source fingerprint matches synthetic_raw_01; policy marker synthetic-v1",
+      "source": "data/synthetic_clean_01/player_game",
+      "suitable_for_kmeans_evaluation": "NO \u2014 V1 source; two required signals unavailable/constant"
+    },
+    {
+      "elapsed_time": "Uses aggregate game-duration fields, not per-guess elapsed_ms",
+      "hint_usage": "Derived rolling hint-rate field; source synthetic_clean_01 has zero hint_count",
+      "provenance": "VERIFIED SYNTHETIC derivation; manifest input hash matches synthetic_clean_01 output",
+      "source": "data/synthetic_features_01/player_game_features",
+      "suitable_for_kmeans_evaluation": "NO \u2014 different history-feature schema, not the 5-feature KMeans window input"
+    }
+  ],
+  "database_accessed": false,
+  "environment_or_secrets_read": false,
+  "phase7_1_evaluation": {
+    "cluster_distribution": [
+      {
+        "cluster": 0,
+        "percent": 100.0,
+        "role_mapping": "high_performance_hint_light",
+        "unique_players": 100,
+        "window_count": 500,
+        "window_share": 1.0
+      }
+    ],
+    "feature_quality": [
+      {
+        "feature": "win_rate",
+        "feature_order": 1,
+        "iqr_outlier_count_descriptive_only": 0,
+        "maximum": 1.0,
+        "mean": 0.7598,
+        "minimum": 0.1,
+        "missing_values": 0,
+        "negative_values": 0,
+        "nonfinite_values": 0,
+        "source_note": "Calculated by Phase 6 shared aggregate_kmeans_features",
+        "windows": 500
+      },
+      {
+        "feature": "avg_guesses",
+        "feature_order": 2,
+        "iqr_outlier_count_descriptive_only": 0,
+        "maximum": 6.0,
+        "mean": 4.689,
+        "minimum": 2.5,
+        "missing_values": 0,
+        "negative_values": 0,
+        "nonfinite_values": 0,
+        "source_note": "Calculated by Phase 6 shared aggregate_kmeans_features",
+        "windows": 500
+      },
+      {
+        "feature": "guess_variability",
+        "feature_order": 3,
+        "iqr_outlier_count_descriptive_only": 0,
+        "maximum": 1.3453624047073711,
+        "mean": 0.7424938329662379,
+        "minimum": 0.0,
+        "missing_values": 0,
+        "negative_values": 0,
+        "nonfinite_values": 0,
+        "source_note": "Calculated by Phase 6 shared aggregate_kmeans_features",
+        "windows": 500
+      },
+      {
+        "feature": "avg_guess_time_ms",
+        "feature_order": 4,
+        "iqr_outlier_count_descriptive_only": 0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "missing_values": 0,
+        "negative_values": 0,
+        "nonfinite_values": 0,
+        "source_note": "No per-guess elapsed_ms in source; Phase 6 no-observation fallback 0 used",
+        "windows": 500
+      },
+      {
+        "feature": "hint_game_rate",
+        "feature_order": 5,
+        "iqr_outlier_count_descriptive_only": 0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "missing_values": 0,
+        "negative_values": 0,
+        "nonfinite_values": 0,
+        "source_note": "Hint counts are present; verify zero-use degeneracy",
+        "windows": 500
+      }
+    ],
+    "feature_statistics": {
+      "avg_guess_time_ms": {
+        "count": 500,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "missing_count": 0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p95": 0.0,
+        "std": 0.0,
+        "unique_count": 1
+      },
+      "avg_guesses": {
+        "count": 500,
+        "max": 6.0,
+        "mean": 4.689,
+        "median": 4.7,
+        "min": 2.5,
+        "missing_count": 0,
+        "p05": 3.2,
+        "p25": 3.9,
+        "p75": 5.6,
+        "p95": 5.904999999999996,
+        "std": 0.9238067979832147,
+        "unique_count": 34
+      },
+      "guess_variability": {
+        "count": 500,
+        "max": 1.3453624047073711,
+        "mean": 0.7424938329662379,
+        "median": 0.8,
+        "min": 0.0,
+        "missing_count": 0,
+        "p05": 0.28500000000000086,
+        "p25": 0.5385164807134504,
+        "p75": 0.9433981132056604,
+        "p95": 1.1874342087037917,
+        "std": 0.30325386725828307,
+        "unique_count": 47
+      },
+      "hint_game_rate": {
+        "count": 500,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "missing_count": 0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p95": 0.0,
+        "std": 0.0,
+        "unique_count": 1
+      },
+      "win_rate": {
+        "count": 500,
+        "max": 1.0,
+        "mean": 0.7598,
+        "median": 0.8,
+        "min": 0.1,
+        "missing_count": 0,
+        "p05": 0.3,
+        "p25": 0.6,
+        "p75": 1.0,
+        "p95": 1.0,
+        "std": 0.23247356839004302,
+        "unique_count": 10
+      }
+    },
+    "players": 100,
+    "training_metrics_are_stored_not_recomputed": true,
+    "windows": 500
+  },
+  "source_data": {
+    "clean": {
+      "elapsed_ms_available": false,
+      "exists": true,
+      "hint_count": {
+        "nonzero_rows": 0,
+        "sum": 0
+      },
+      "identifier_columns_present": true,
+      "non_identifier_columns": [
+        "source",
+        "status",
+        "difficulty",
+        "started_at",
+        "ended_at",
+        "guess_count",
+        "hint_count",
+        "elapsed_capped",
+        "policy_version",
+        "validation_errors",
+        "validation_status",
+        "target_is_win",
+        "target_trial_on_win",
+        "duration_ms",
+        "input_copies",
+        "clean_schema_version",
+        "ingested_at"
+      ],
+      "parquet_file_count": 32,
+      "policy_versions": [
+        "synthetic-v1"
+      ],
+      "row_count": 5000
+    },
+    "clean_input_matches_raw_01_fingerprint": true,
+    "features": {
+      "elapsed_ms_available": false,
+      "exists": true,
+      "hint_count": {
+        "nonzero_rows": null,
+        "sum": null
+      },
+      "identifier_columns_present": true,
+      "non_identifier_columns": [
+        "source",
+        "target_is_win",
+        "target_trial_on_win",
+        "candidate_difficulty",
+        "target_started_at",
+        "target_ended_at",
+        "target_puzzle_release_date",
+        "games_before",
+        "streak",
+        "win_streak",
+        "loss_streak",
+        "recent_difficulty",
+        "feature_cutoff_at",
+        "feature_cutoff_game",
+        "n_last_5",
+        "wins_last_5",
+        "win_rate_last_5",
+        "avg_guesses_last_5",
+        "avg_guesses_last_5_n",
+        "avg_duration_ms_last_5",
+        "avg_duration_ms_last_5_n",
+        "hint_rate_last_5",
+        "hint_rate_last_5_n",
+        "difficulty_last_5",
+        "difficulty_last_5_n",
+        "result_std_last_5",
+        "n_last_10",
+        "wins_last_10",
+        "win_rate_last_10",
+        "avg_guesses_last_10",
+        "avg_guesses_last_10_n",
+        "avg_duration_ms_last_10",
+        "avg_duration_ms_last_10_n",
+        "hint_rate_last_10",
+        "hint_rate_last_10_n",
+        "difficulty_last_10",
+        "difficulty_last_10_n",
+        "result_std_last_10",
+        "n_last_20",
+        "wins_last_20",
+        "win_rate_last_20",
+        "avg_guesses_last_20",
+        "avg_guesses_last_20_n",
+        "avg_duration_ms_last_20",
+        "avg_duration_ms_last_20_n",
+        "hint_rate_last_20",
+        "hint_rate_last_20_n",
+        "difficulty_last_20",
+        "difficulty_last_20_n",
+        "result_std_last_20",
+        "avg_guesses_last_5_missing",
+        "avg_duration_ms_last_5_missing",
+        "hint_rate_last_5_missing",
+        "difficulty_last_5_missing",
+        "win_rate_last_5_missing",
+        "result_std_last_5_missing",
+        "avg_guesses_last_10_missing",
+        "avg_duration_ms_last_10_missing",
+        "hint_rate_last_10_missing",
+        "difficulty_last_10_missing",
+        "win_rate_last_10_missing",
+        "result_std_last_10_missing",
+        "avg_guesses_last_20_missing",
+        "avg_duration_ms_last_20_missing",
+        "hint_rate_last_20_missing",
+        "difficulty_last_20_missing",
+        "win_rate_last_20_missing",
+        "result_std_last_20_missing",
+        "trend",
+        "history_available",
+        "feature_schema_version",
+        "history_order_basis",
+        "gameplay_chronology_verified",
+        "snapshot_as_of"
+      ],
+      "parquet_file_count": 29,
+      "policy_versions": [],
+      "row_count": 5000
+    },
+    "raw_01": {
+      "elapsed_ms_available": false,
+      "exists": true,
+      "hint_count": {
+        "nonzero_rows": 0,
+        "sum": 0
+      },
+      "identifier_columns_present": true,
+      "non_identifier_columns": [
+        "source",
+        "status",
+        "difficulty",
+        "started_at",
+        "ended_at",
+        "guess_count",
+        "hint_count",
+        "elapsed_capped",
+        "policy_version"
+      ],
+      "parquet_file_count": 1,
+      "policy_versions": [
+        "synthetic-v1"
+      ],
+      "row_count": 5000
+    },
+    "raw_02": {
+      "elapsed_ms_available": false,
+      "exists": true,
+      "hint_count": {
+        "nonzero_rows": 1000,
+        "sum": 1000
+      },
+      "identifier_columns_present": true,
+      "non_identifier_columns": [
+        "source",
+        "status",
+        "difficulty",
+        "started_at",
+        "ended_at",
+        "guess_count",
+        "hint_count",
+        "elapsed_capped",
+        "policy_version"
+      ],
+      "parquet_file_count": 1,
+      "policy_versions": [
+        "synthetic-v1"
+      ],
+      "row_count": 5000
+    },
+    "synthetic_clean_input_sha256": "7a40b63a069560975308d33dafcdd8c63804db92170dd2b0913c1adcbd61b6e1",
+    "synthetic_clean_output_sha256": "f2c7017b331c8701bfd6f9aff98d2dc97f80a30324cf3f435e4a2e725bc41eab",
+    "synthetic_features_input_sha256": "f2c7017b331c8701bfd6f9aff98d2dc97f80a30324cf3f435e4a2e725bc41eab",
+    "synthetic_raw_01_directory_fingerprint": "7a40b63a069560975308d33dafcdd8c63804db92170dd2b0913c1adcbd61b6e1",
+    "synthetic_raw_01_manifest_sha256": "fbe10adc11c91e7d7c76dfad03d6b788c947bc832ea54cfd554004ac8fa614eb",
+    "synthetic_raw_02_directory_fingerprint": "0c0f8ced6f1b2f8ab88bced4a64b05f405d2e49f43f7b0d7a9e2c2c1bb2a9117",
+    "synthetic_raw_02_manifest_sha256": "39b7405b4647fb55fda9bf7b5e571e9a4dd9f4f68d76aff27213e21c304f486d"
+  },
+  "training_statistics": {
+    "reason": "Candidate row count/path match metadata, but no input content hash or manifest binds current bytes to the fitted artifact.",
+    "status": "NOT PRODUCED \u2014 exact training input lineage is unverified"
+  }
+}

@@ -1,0 +1,1 @@
+76 passed, 0 failed, 0 skipped, 0 warnings; PYTEST_EXIT_CODE=0. Offline Phase 7.1-7.5, Phase 7 evaluation, real_personalization unit tests; --noconftest, plugin autoload off, cache off, bytecode off, temp basetemp. Not run: PostgreSQL/API integration, generator E2E, lazy subprocess, full suite.\n

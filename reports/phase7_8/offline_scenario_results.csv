@@ -1,0 +1,17 @@
+scenario,expected_behavior,observed_or_evidence,result
+new player / no history,No inference; Journey/default policy; generic Hint UI,No complete window -> skip,PASS-static
+1-2 games or 9 eligible games,Below ten-game minimum; no inference,Builder/test contract returns no complete window,PASS-unit/source
+10 valid eligible games,One complete non-overlap window can be inferred,Feature window contract tested offline; DB query not exercised,PARTIAL
+high-win synthetic vector,"Cluster 0, do_not_push_hint",Pure artifact inference on constructed vector,PASS-offline
+struggling synthetic vector,"Cluster 1, proactive_optional_hint",Pure artifact inference on constructed vector,PASS-offline
+inference exception,"Default Journey path, no policy applied",RuntimeError propagation tested in service; API catch source-reviewed,PARTIAL
+unknown cluster 999,Must not select policy,Service raises KeyError; create_game catch is static-reviewed,PARTIAL
+active game before first guess,Hint request accepted if no previous Hint,Endpoint checks active/prior only; no guess/time threshold,PASS-static
+active game after five guesses,Hint still available before terminal game state,No timing gate; active status only,PASS-static
+terminal game fresh Hint request,409 game_finished,Status check follows idempotent replay lookup,PASS-static
+same hint idempotent replay after terminal,Original saved Hint result replayed,Replay check precedes status check,PASS-static
+"second Hint, new request ID",409 hint_already_used,One-Hint-per-game existence check,PARTIAL-lock not integration-tested
+insufficient wallet,"Not applicable, Hint free",cost=0; no wallet check/debit,PASS-not-applicable
+missing Solution row,No custom error expected by robust API,Dereference may raise before Hint/Event insertion; FK normally prevents,INCONCLUSIVE-risk
+no product consent / research-only / unknown,No real-personalized inference,Purpose-specific consent/provenance gates; pure unit coverage,PASS-source-unit
+withdraw then re-grant,Only new grant period eligible,Latest grant and strict started_at > consent_at filter,PASS-source-unit

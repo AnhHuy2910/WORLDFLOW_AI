@@ -1,0 +1,24 @@
+{
+  "artifact_sha256_before": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "artifact_sha256_after": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "artifact_matches_reference": true,
+  "journey_and_hint_source_hashes_before": {
+    "backend/main.py": "a884ddaa1ef274e440c61f1f9c1714d3039edff8ad188aaad5bd364c413c137e",
+    "backend/rules.py": "bc7401e34e6c88cd652189e99395e4b1d30b843515c16b94d3a6c3dca900c685",
+    "backend/services/personalization.py": "633dab12a926b10abf2ec02d4eac63d63b2c726ab50090a47e55665305ea14ed",
+    "backend/services/real_personalization.py": "0fb754bd0c00a6757ad76e7bf1f4b1a2d18fda0e78e3921f33e7fac9578cf12b",
+    "frontend/hint-strategy.js": "41047be81398433d9326ffcee6e0725e62722779c4d47c37c44462cabd1d2acc"
+  },
+  "source_hashes_after": {
+    "backend/main.py": "a884ddaa1ef274e440c61f1f9c1714d3039edff8ad188aaad5bd364c413c137e",
+    "backend/rules.py": "bc7401e34e6c88cd652189e99395e4b1d30b843515c16b94d3a6c3dca900c685",
+    "backend/services/personalization.py": "633dab12a926b10abf2ec02d4eac63d63b2c726ab50090a47e55665305ea14ed",
+    "backend/services/real_personalization.py": "0fb754bd0c00a6757ad76e7bf1f4b1a2d18fda0e78e3921f33e7fac9578cf12b",
+    "frontend/hint-strategy.js": "41047be81398433d9326ffcee6e0725e62722779c4d47c37c44462cabd1d2acc"
+  },
+  "protected_sources_unchanged": true,
+  "artifact_refit_or_saved": false,
+  "database_accessed": false,
+  "env_read": false,
+  "real_player_data_accessed": false
+}

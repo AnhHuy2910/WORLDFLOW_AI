@@ -1,0 +1,30 @@
+{
+  "all_clusters_defined": true,
+  "mapping": {
+    "1": "needs_support",
+    "2": "high_performance_hint_heavy",
+    "0": "high_performance_hint_light"
+  },
+  "policy_config": {
+    "1": {
+      "policy": "support",
+      "difficulty_change": -1,
+      "hint_strategy": "proactive_optional_hint"
+    },
+    "2": {
+      "policy": "maintain",
+      "difficulty_change": 0,
+      "hint_strategy": "keep_hint_available"
+    },
+    "0": {
+      "policy": "challenge",
+      "difficulty_change": 1,
+      "hint_strategy": "do_not_push_hint"
+    }
+  },
+  "strategies_allowlisted": true,
+  "role_assignment": "Training heuristic: lowest win-rate cluster gets support; remaining clusters ordered by hint rate. Not independently validated.",
+  "journey_difficulty_authority": "Journey; KMeans difficulty recommendation is not applied.",
+  "phase6_static_contract": "Explicit real provenance, current product-purpose consent/complete coverage, post-consent completed games before cutoff, supported game markers, and full 10-game windows; no DB/runtime verification.",
+  "semantic_status": "PARTIAL"
+}

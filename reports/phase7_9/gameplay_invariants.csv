@@ -1,0 +1,11 @@
+invariant,current_status,evidence,phase8_action
+Hint permission independent of cluster,PASS - source reviewed,use_hint has no cluster/strategy condition; all eligible owners reach same permission checks.,Keep identical in Phase 8.
+Hint cost independent of cluster,PASS - source reviewed,Hint row cost is hard-coded 0; no policy-dependent price.,Keep free.
+One Hint per game independent of cluster,PASS - source reviewed; concurrency runtime NOT RUN,Endpoint checks existing Hint while holding owned Game row lock; Hint.game_id itself is not unique.,Keep check; rerun PostgreSQL concurrency E2E when approved.
+Wallet unaffected by personalization,PASS - source reviewed,use_hint does not query/debit Wallet or add WalletTransaction.,Do not add wallet logic.
+Hint requires player action,PASS - source reviewed,Frontend opens position picker; POST is sent only on confirm. Backend does not auto-issue.,Keep explicit action; no automatic hint.
+Terminal game rejects new Hint,"PASS - source reviewed, replay caveat",Fresh request after status check receives game_finished; prior matching idempotent request is replayed before status check.,Preserve idempotency-before-terminal behavior.
+Journey owns actual difficulty,PASS - source reviewed,create_game uses Journey difficulty and stores KMeans changes as unapplied metadata.,No Journey edits; regression assert actual difficulty.
+KMeans failure does not break game,PARTIAL - source reviewed,Ordinary inference exceptions fall back; SQLAlchemyError is re-raised. No endpoint runtime test in Phase 7.9.,Test model failure fallback without swallowing DB failures.
+UI personalization preserves Hint access,PASS - source reviewed,All three presentations keep active unused Hint available; null/unknown strategy uses neutral generic button.,Presentation may change emphasis only.
+Consent/provenance gates remain in force,PASS - static + pure unit evidence,Real inference needs explicit provenance and current Product Personalization consent/coverage; research is not substituted.,Do not loosen gates; separate research evaluation consent.

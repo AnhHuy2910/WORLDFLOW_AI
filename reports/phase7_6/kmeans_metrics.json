@@ -1,0 +1,106 @@
+{
+  "cluster_distribution": [
+    {
+      "cluster": 0,
+      "count": 157,
+      "proportion": 0.4243243243243243,
+      "unique_players": 65
+    },
+    {
+      "cluster": 1,
+      "count": 32,
+      "proportion": 0.08648648648648649,
+      "unique_players": 16
+    },
+    {
+      "cluster": 2,
+      "count": 181,
+      "proportion": 0.4891891891891892,
+      "unique_players": 73
+    }
+  ],
+  "cluster_quality": {
+    "calinski_harabasz_index": 107.9646680789503,
+    "davies_bouldin_index": 1.4219165341668194,
+    "silhouette_score": 0.17538868391914722,
+    "status": "EVALUATED"
+  },
+  "clusters_used": 3,
+  "distance_margin": {
+    "mean": 0.6091171071098209,
+    "median": 0.5402558180723454,
+    "p95": 1.5740666299361905
+  },
+  "evaluation_windows": 370,
+  "feature_count": 5,
+  "feature_distance_contribution": {
+    "avg_guess_time_ms": {
+      "mean_squared_distance_contribution": 0.8810017769249681,
+      "proportion": 0.09903368898423355
+    },
+    "avg_guesses": {
+      "mean_squared_distance_contribution": 5.265552352403998,
+      "proportion": 0.5919024088899068
+    },
+    "guess_variability": {
+      "mean_squared_distance_contribution": 1.5297909249256323,
+      "proportion": 0.17196428274955777
+    },
+    "hint_game_rate": {
+      "mean_squared_distance_contribution": 0.8720277894749567,
+      "proportion": 0.09802492021060538
+    },
+    "win_rate": {
+      "mean_squared_distance_contribution": 0.3476077661134857,
+      "proportion": 0.039074699165696454
+    }
+  },
+  "feature_order": [
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate"
+  ],
+  "model_version": "2.0.0",
+  "nearest_centroid_distance": {
+    "max": 5.968285320982056,
+    "mean": 2.8461857706059366,
+    "median": 2.742726117488078,
+    "p95": 4.386736937840728
+  },
+  "phase7_1_comparison": {
+    "current_avg_guess_time_ms_mean": 157973.25675675675,
+    "current_cluster_0_proportion": 0.4243243243243243,
+    "current_clusters_used": 3,
+    "current_hint_game_rate_mean": 0.17891891891891892,
+    "phase7_1_avg_guess_time_ms_mean": 0.0,
+    "phase7_1_cluster_0_proportion": 1.0,
+    "phase7_1_hint_game_rate_mean": 0.0,
+    "phase7_1_windows": 500,
+    "training_lineage_status": "UNVERIFIED; controlled test-only dictionary cohort does not establish training-distribution shift."
+  },
+  "second_nearest_centroid_distance": {
+    "mean": 3.4553028777157584,
+    "median": 3.359668968147383
+  },
+  "subsampling_stability": {
+    "full_cohort_cluster_share": [
+      0.4243243243243243,
+      0.08648648648648649,
+      0.4891891891891892
+    ],
+    "method": "100 deterministic 80%-player subsamples; fixed artifact assignments; total variation distance of window cluster proportions versus full cohort; no model refit.",
+    "players": 100,
+    "repeats": 100,
+    "sample_fraction": 0.8,
+    "seed": 20261114,
+    "status": "EVALUATED",
+    "total_variation_max": 0.06364818426674096,
+    "total_variation_mean": 0.019653627753698163,
+    "total_variation_median": 0.017185199793895444,
+    "total_variation_p95": 0.041272570239731236
+  },
+  "synthetic_players": 100,
+  "warnings": []
+}

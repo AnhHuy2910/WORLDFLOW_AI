@@ -1,0 +1,10 @@
+failure_case,current_fallback,evidence_or_assessment,status
+Missing or under-threshold history,No windows/inference; generic Hint remains,Personalization excluded; source and unit verified,PASS
+Invalid/missing features,predict raises ValueError; game creation catches ordinary exception,"Route fallback source reviewed, not runtime verified",PARTIAL
+Missing/corrupt artifact or inference error,Lazy load raises; game create clears personalization metadata,Source reviewed; service exception test only,PARTIAL
+Invalid cluster or strategy,Unmapped cluster raises; validator rejects; game view filters unknown strategy,Source reviewed,PARTIAL
+Game not active,409 game_finished for fresh request,No Hint row added by branch,PASS-static
+Already used Hint,409 for new request; matching idempotent request replays,One/game check; PostgreSQL locking not run,PARTIAL
+Insufficient balance,"No balance check; zero cost, no wallet transaction",Not applicable,PASS
+Missing Solution content,"Dereference exception, no explicit API fallback",Referential fault only; no DB runtime test,INCONCLUSIVE
+Hint persistence exception,Propagates; get_db transaction manager rolls back,No local exception handling; DB not tested,PARTIAL

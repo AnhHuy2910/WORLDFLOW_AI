@@ -1,0 +1,6 @@
+source,provenance,elapsed_time,hint_usage,evaluation_eligible
+artifact-recorded training CSV candidate,PARTIAL,Feature value exists in candidate but is not trusted for evaluation,Feature value exists in candidate but is not trusted for evaluation,NO — lineage partial and sensitive columns present
+data/synthetic_raw_01/games.parquet,SYNTHETIC; policy marker synthetic-v1; exact simulator version not recorded,NOT AVAILABLE — no per-Guess elapsed_ms,aggregate exists; 0 nonzero games,NO — no elapsed time and no V2.1 provenance
+data/synthetic_raw_02/games.parquet,SYNTHETIC; exact cohort UNVERIFIED; policy marker synthetic-v1,NOT AVAILABLE — no per-Guess elapsed_ms,aggregate exists; 1000 nonzero games,NO — no elapsed time and no verified V2.1 lineage
+data/synthetic_clean_01/player_game,VERIFIED DERIVATION FROM synthetic_raw_01 (synthetic-v1 policy marker; exact simulator version not recorded),NOT AVAILABLE — source schema has no elapsed_ms,present but zero; 0 nonzero games,NO — synthetic-v1 source; missing elapsed and Hint variation
+data/synthetic_features_01/player_game_features,VERIFIED DERIVATION FROM synthetic_clean_01,Aggregate game duration only; not per-Guess elapsed_ms,rolling hint-rate derives from source with zero Hint count,NO — different feature schema and no per-Guess elapsed

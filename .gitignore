@@ -1,0 +1,75 @@
+.venv/
+.env
+__pycache__/
+*.egg-info/
+.pytest_cache/
+data/raw/
+data/processed/
+models/artifacts/
+*.log
+.runtime/
+
+# Python environments
+.venv/
+.venv-*/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Test and temporary files
+.pytest_cache/
+.pytest-temp/
+.coverage
+htmlcov/
+.runtime/
+*.log
+*.tmp
+
+# Local databases and backups
+backups/
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated data
+data/raw/
+data/processed/
+data/synthetic/
+data/generated/
+
+# Model training outputs and caches
+models/artifacts/
+runs/
+wandb/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep only runtime-required data
+/data/*
+!/data/curated_words.csv
+
+# Keep only the frozen production personalization model
+/artifacts/*
+!/artifacts/wordflow_personalization_v2.joblib
+
+# Local backup source files
+*.backup
+*_backup.py
+
+*.bak

@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-11-25T03:39:42.218685+00:00",
+  "manifest_as_of": "2026-11-02T16:59:59+00:00",
+  "summary": {
+    "abandoned": 0,
+    "average_duration_minutes": 10.568768163333335,
+    "average_guesses_completed": 4.689,
+    "average_hints_per_game": 0.0,
+    "causal_effect": "NOT ESTIMATED: observational synthetic simulation only",
+    "completed_games": 5000,
+    "dataset": "synthetic_clean_01",
+    "difficulty_counts": {
+      "1": 988,
+      "2": 1059,
+      "3": 1002,
+      "4": 988,
+      "5": 963
+    },
+    "games_per_player": {
+      "max": 50,
+      "mean": 50.0,
+      "median": 50.0,
+      "min": 50
+    },
+    "guess_count_duration_pearson_r": 0.7827400369405237,
+    "hint_game_rate": 0.0,
+    "losses": 1201,
+    "median_duration_minutes": 10.5651,
+    "median_guesses_completed": 5.0,
+    "monthly_trends": {
+      "2026-08": {
+        "games": 3100,
+        "hint_usage_rate": 0.0,
+        "win_rate": 0.7554838709677419
+      },
+      "2026-09": {
+        "games": 1900,
+        "hint_usage_rate": 0.0,
+        "win_rate": 0.7668421052631579
+      }
+    },
+    "players": 100,
+    "retention": "NOT AVAILABLE: no validated account-cohort observation window",
+    "rows_valid_for_descriptive_analysis": 5000,
+    "source": "synthetic",
+    "win_rate_all_games": 0.7598,
+    "win_rate_by_difficulty": {
+      "1": {
+        "games": 988,
+        "win_rate": 0.7338056680161943
+      },
+      "2": {
+        "games": 1059,
+        "win_rate": 0.7837582625118036
+      },
+      "3": {
+        "games": 1002,
+        "win_rate": 0.7524950099800399
+      },
+      "4": {
+        "games": 988,
+        "win_rate": 0.7530364372469636
+      },
+      "5": {
+        "games": 963,
+        "win_rate": 0.77466251298027
+      }
+    },
+    "win_rate_by_guess_count": {
+      "2": {
+        "games": 183,
+        "win_rate": 1.0
+      },
+      "3": {
+        "games": 850,
+        "win_rate": 1.0
+      },
+      "4": {
+        "games": 1113,
+        "win_rate": 1.0
+      },
+      "5": {
+        "games": 1047,
+        "win_rate": 1.0
+      },
+      "6": {
+        "games": 1807,
+        "win_rate": 0.33536247924737134
+      }
+    },
+    "win_rate_by_hint_use": {
+      "False": {
+        "games": 5000,
+        "win_rate": 0.7598
+      }
+    },
+    "win_rate_completed_games": 0.7598,
+    "wins": 3799
+  }
+}

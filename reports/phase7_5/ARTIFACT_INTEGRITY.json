@@ -1,0 +1,20 @@
+{
+  "centroids_unchanged": true,
+  "cluster_count": 3,
+  "feature_order": [
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate"
+  ],
+  "feature_order_matches_contract": true,
+  "path": "artifacts/wordflow_personalization_v2.joblib",
+  "scaler_parameters_unchanged": true,
+  "sha256_after": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "sha256_before": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "training_performed": false,
+  "training_rows_recorded": 381,
+  "unchanged": true,
+  "version": "2.0.0"
+}

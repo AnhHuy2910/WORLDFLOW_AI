@@ -1,0 +1,42 @@
+{
+  "status": "PARTIAL",
+  "artifact_source": "artifacts\\personalization_evaluation\\window_predictions.csv",
+  "rows_claimed": 381,
+  "candidate_exists": true,
+  "candidate_header": [
+    "username",
+    "player_id",
+    "window_start",
+    "window_end",
+    "cluster",
+    "stable_cluster",
+    "behavior_role",
+    "policy",
+    "hint_strategy",
+    "difficulty_change",
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate",
+    "avg_difficulty",
+    "difficulty_variability"
+  ],
+  "has_direct_identifier_columns": true,
+  "candidate_rows_read": false,
+  "candidate_hash_calculated": false,
+  "artifact_hash_linked": false,
+  "training_configuration": {
+    "features": [
+      "win_rate",
+      "avg_guesses",
+      "guess_variability",
+      "avg_guess_time_ms",
+      "hint_game_rate"
+    ],
+    "clusters": 3,
+    "random_state": 42,
+    "n_init": 20
+  },
+  "conclusion": "Path/row-count metadata exists, but no digest/immutable manifest proves exact training bytes. Original distribution unavailable."
+}

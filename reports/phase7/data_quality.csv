@@ -1,0 +1,2 @@
+dataset,source,total_rows,valid_rows,invalid_rows,missing_cells,duplicate_rows,players,games,status,quality_checks_json
+synthetic_clean_01/player_game,synthetic,5000,5000,0,1201,0,100,5000,PASS,"{""duplicate_full_rows"": 0, ""duplicate_game_key"": 0, ""duplicate_player_game_key"": 0, ""impossible_timestamps"": 0, ""invalid_difficulty"": 0, ""invalid_guess_count"": 0, ""invalid_hint_count"": 0, ""invalid_status"": 0, ""invalid_target"": 0, ""missing_timestamps"": 0, ""negative_duration"": 0, ""status_target_conflict"": 0}"

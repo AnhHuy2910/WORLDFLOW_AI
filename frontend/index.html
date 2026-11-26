@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WordFlow AI</title><link rel="stylesheet" href="/static/style.css"><script src="/static/i18n.js" defer></script><script src="/static/hint-strategy.js" defer></script><script src="/static/app.js" defer></script></head>
+<body>
+<header>
+  <div class="header-brand"><a href="/">WordFlow <span>AI</span></a><p class="brand-slogan" lang="en">Think Deeper - Play Smarter.</p></div>
+  <div class="header-controls"><label class="language-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language-select" aria-label="Language / Ngôn ngữ"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></label><button id="help-button" type="button" class="info-button" data-i18n-aria="helpTitle" aria-label="How to play" aria-haspopup="dialog" aria-controls="how-to-play"><span class="info-icon" aria-hidden="true">i</span><span data-i18n="helpTitle">How to play</span></button></div>
+</header>
+<main>
+  <section id="account"><h1><span data-i18n="welcome">Find your flow</span></h1><p><span data-i18n="intro">Sign in to keep your games across visits and devices.</span></p>
+    <form id="auth"><label><span data-i18n="username">Username</span><input id="username" autocomplete="username" minlength="3" maxlength="32" required pattern="[A-Za-z0-9_]{3,32}"></label>
+    <label><span data-i18n="password">Password · at least 12 characters</span><input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+    <label class="check"><input type="checkbox" id="consent"> <span data-i18n="consent">Optional: allow future research use of my gameplay logs.</span></label>
+    <p class="muted"><span data-i18n="privacy">Playing saves operational history. Research is optional and can be withdrawn below. No research export or model training is enabled in this MVP.</span></p>
+    <div class="actions"><button type="submit" value="login"><span data-i18n="login">Sign in</span></button><button type="submit" value="register" class="secondary"><span data-i18n="register">Create account</span></button></div></form>
+  </section>
+  <section id="play" hidden>
+    <div class="account-bar"><strong id="identity"></strong><button id="logout" class="secondary compact"><span data-i18n="logout">Sign out</span></button></div>
+    <div class="game-toolbar"><h1><span data-i18n="next">Your next word</span></h1><div class="game-actions"><button id="new"><span data-i18n="newGame">New game</span></button><button id="hint" class="secondary" aria-describedby="hint-prompt"><span data-i18n="hint">Hint</span></button><button id="abandon" class="secondary"><span data-i18n="abandon">Abandon game</span></button></div></div>
+    <p id="hint-prompt" class="hint-prompt" hidden>A hint is available if you would like one.</p>
+    <section id="journey-panel" class="journey-panel" aria-labelledby="journey-heading">
+      <h2 id="journey-heading" data-i18n="journeyHeading">Your Journey</h2>
+      <p id="journey-info" role="status" aria-live="polite"></p>
+      <ol id="journey-progress" class="journey-progress" data-i18n-aria="journeyProgressLabel" aria-label="Journey progress"></ol>
+    </section>
+    <fieldset id="level-selection" class="level-selection" hidden>
+      <legend data-i18n="chooseJourneyLevel">Choose your next level</legend>
+      <label for="journey-level"><span data-i18n="journeyLevelLabel">Level</span>
+        <select id="journey-level"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+      </label>
+    </fieldset>
+    <div id="hint-picker" class="hint-picker" hidden><label for="hint-position" data-i18n="hintChoose">Choose a letter position</label><div class="actions"><select id="hint-position"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option><option value="4">5</option></select><button id="hint-confirm" type="button" data-i18n="hintConfirm">Reveal letter</button><button id="hint-cancel" type="button" class="secondary" data-i18n="helpClose">Close</button></div></div>
+    <p id="hint-result" class="hint-result" role="status" aria-live="polite" hidden></p>
+    <p id="game-info">Start a new game or resume one from your history.</p>
+    <div id="board" tabindex="0" role="group" data-i18n-aria="board" aria-label="Wordle board: six rows of five letters"></div>
+    <div class="feedback-legend"><span class="legend-item"><span class="legend-swatch green" aria-hidden="true">✓</span><span data-i18n="green">correct position</span></span><span class="legend-item"><span class="legend-swatch yellow" aria-hidden="true">↔</span><span data-i18n="yellow">wrong position</span></span><span class="legend-item"><span class="legend-swatch gray" aria-hidden="true">×</span><span data-i18n="absentLegend">not in the answer</span></span></div>
+    <div id="keyboard" data-i18n-aria="keyboard" aria-label="On-screen keyboard"></div>
+    <div class="game-options"><p><span data-i18n="baseline">Week 1 uses a transparent baseline. Hints and trained AI arrive in later weeks.</span></p>
+    <label class="check"><input type="checkbox" id="research"> <span data-i18n="research">Allow research use of gameplay logs</span></label>
+    <details><summary data-i18n="dataOptions">Your data</summary><p data-i18n="dataPolicy">Download your account history or permanently delete your account. Research snapshots already exported require a separate removal request to the study operator.</p><div class="actions"><button id="download-data" class="secondary" data-i18n="downloadData">Download my data</button><button id="delete-account" class="secondary" data-i18n="deleteAccount">Delete my account</button></div></details>
+    </div><div class="history-panel"><h2 id="history-title"><span data-i18n="history">Your history</span></h2><p id="profile"></p><div class="history-scroll" role="region" aria-labelledby="history-title" tabindex="0"><table class="history-table" aria-labelledby="history-title"><thead><tr><th scope="col" data-i18n="historyDate">Date and time</th><th scope="col" data-i18n="historyStatus">Result</th><th scope="col" data-i18n="historyLevel">Level</th><th scope="col" data-i18n="historyGuesses">Guesses</th><th scope="col" data-i18n="historyAction">Details</th></tr></thead><tbody id="history"></tbody></table></div><button id="more" class="secondary"><span data-i18n="more">Load older games</span></button></div>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+</main>
+<dialog id="how-to-play" aria-labelledby="help-title">
+  <div class="help-heading"><h2 id="help-title" data-i18n="helpTitle">How to play</h2><form method="dialog"><button class="secondary compact" data-i18n="helpClose">Close</button></form></div>
+  <p data-i18n="helpIntro">Find the five-letter English word in up to six guesses.</p>
+  <ol><li data-i18n="helpInput">Type a dictionary word. Press Enter to submit and Backspace to delete. Invalid words do not consume a guess.</li><li data-i18n="helpColors">Use the tile and keyboard feedback to choose your next guess.</li></ol>
+  <div class="feedback-legend help-legend"><span class="legend-item"><span class="legend-swatch green" aria-hidden="true">✓</span><span data-i18n="green">correct position</span></span><span class="legend-item"><span class="legend-swatch yellow" aria-hidden="true">↔</span><span data-i18n="yellow">wrong position</span></span><span class="legend-item"><span class="legend-swatch gray" aria-hidden="true">×</span><span data-i18n="absentLegend">not in the answer</span></span></div>
+  <p data-i18n="helpRepeated">Repeated letters are limited by their count in the answer. Correct positions are matched first; keyboard colors keep green before yellow before gray.</p>
+  <p data-i18n="helpHistory">Resume a saved game from your history. To start another game, finish or abandon your active game first. Signing out keeps your history.</p>
+</dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title" data-i18n="deleteAccount">Delete my account</h2><p data-i18n="deleteWarning">This permanently deletes your account and gameplay history. Enter your password to confirm.</p><form id="delete-form"><label><span data-i18n="password">Password · at least 12 characters</span><input id="delete-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label><div class="actions"><button type="submit" data-i18n="deleteAccount">Delete my account</button><button type="button" id="delete-cancel" class="secondary" data-i18n="helpClose">Close</button></div></form></dialog>
+<footer class="site-footer"><div><a class="footer-brand" href="/">WordFlow AI</a><p data-i18n="footerDescription">English word guessing game</p></div><small data-i18n="footerCopyright">© 2026 WordFlow AI</small></footer>
+</body></html>

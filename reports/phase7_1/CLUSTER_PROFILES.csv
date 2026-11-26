@@ -1,0 +1,2 @@
+cluster,role_mapping,windows,unique_players,mean_game_duration_minutes,median_game_duration_minutes,win_rate_mean,win_rate_median,avg_guesses_mean,avg_guesses_median,guess_variability_mean,guess_variability_median,avg_guess_time_ms_mean,avg_guess_time_ms_median,hint_game_rate_mean,hint_game_rate_median
+0,high_performance_hint_light,500,100,10.568768163333335,10.533681666666666,0.7598,0.8,4.689,4.7,0.7424938329662379,0.8,0.0,0.0,0.0,0.0

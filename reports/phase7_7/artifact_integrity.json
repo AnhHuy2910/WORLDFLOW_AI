@@ -1,0 +1,12 @@
+{
+  "expected": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "before": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "after": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "unchanged": true,
+  "refit_or_save": false,
+  "database_accessed": false,
+  "env_read": false,
+  "candidate_rows_read": false,
+  "snapshot_hash": "4fc646055c0f0d14d0a10dd77136dd14cb09fe8c996508f55a0726dd349e2193",
+  "snapshot_matches_manifest": true
+}

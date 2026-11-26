@@ -1,0 +1,114 @@
+:root{font-family:system-ui,sans-serif;color:#182b39;background:#f5f4ee;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}
+header,main,footer{max-width:840px;margin:auto;padding:24px}
+header{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;border-bottom:1px solid #d6ddd6}
+.header-brand{text-align:left;flex:1;min-width:0}
+.header-brand>a{white-space:nowrap;font-size:36px;font-weight:800;text-decoration:none;color:inherit;letter-spacing:-1px}
+.header-brand .brand-slogan{margin:8px 0 0;font-size:15px;line-height:1.5;color:#53645f}
+.header-controls{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}
+.header-controls .language-switch{margin:0}
+header span{color:#166456}header p,.muted,footer{font-size:14px;color:#53645f}
+h1{font-size:28px;line-height:1.2;margin:0}h2{font-size:22px;margin:0 0 12px}
+section{background:white;padding:28px;border:1px solid #d6ddd6;border-radius:14px}
+#account h1{margin-bottom:16px}label{display:block;margin:16px 0}
+input:not([type=checkbox]){display:block;padding:12px;width:100%;margin-top:8px;border:1px solid #84958f;border-radius:6px;font:inherit}
+.check{display:flex;align-items:center;gap:10px;font-size:14px}.check input{flex-shrink:0}
+button{border:1px solid transparent;background:#166456;color:white;border-radius:8px;padding:12px 16px;font:inherit;cursor:pointer;line-height:1.3}
+button.secondary{background:#edf1ed;color:#203d35;border-color:#c7d1c9}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,#board:focus-visible{outline:3px solid #2677c8;outline-offset:3px}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-start}
+#auth .actions button{flex:1}
+.account-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid #e5eae5}
+#identity{min-width:0;overflow-wrap:anywhere}
+.compact{padding:8px 12px;font-size:14px;white-space:nowrap}
+.game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.game-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.game-actions button{padding:10px 14px;font-size:14px;white-space:nowrap}
+.game-actions #hint.hint-mode-neutral{border-color:#c7d1c9}
+.game-actions #hint.hint-mode-subtle_optional{background:#e9f1eb;color:#203d35;border-color:#9bb2a5}
+.game-actions #hint.hint-promoted{font-weight:750;box-shadow:0 0 0 3px #d3e8dc}
+.journey-panel{margin:18px 0 0;padding:16px 18px;background:#fbfcfa}
+.journey-panel h2{margin:0 0 8px;font-size:19px}
+#journey-info{margin:8px 0;color:#53645f;line-height:1.5}
+.journey-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.journey-progress li{padding:8px 6px;text-align:center;border:1px solid #d6ddd6;border-radius:7px;background:#fff;color:#53645f;font-size:13px;font-weight:650}
+.journey-progress li.is-current{border-color:#166456;background:#e4f2eb;color:#124c42;box-shadow:inset 0 0 0 1px #166456}
+.journey-progress li.is-complete{border-color:#166456;background:#166456;color:#fff}
+.level-selection{margin:14px 0 0;padding:10px 14px;border:1px solid #d6ddd6;border-radius:10px;background:#fbfcfa}
+.level-selection legend{padding:0 6px;font-weight:700;color:#203d35}
+.level-selection label{display:flex;align-items:center;gap:10px;margin:4px 0}
+.level-selection select{min-height:42px;min-width:82px;padding:7px 10px;border:1px solid #84958f;border-radius:6px;background:#fff;font:inherit}
+.hint-prompt{margin:6px 0 0;text-align:right;color:#166456;font-size:13px;font-weight:600}
+#abandon{color:#81402e;background:#fffaf7;border-color:#e2cbc2}
+.hint-picker{margin:16px auto 0;padding:16px;max-width:420px;border:1px solid #b8cfc2;border-radius:10px;background:#f5faf6}
+.hint-picker label{margin:0 0 10px;font-weight:650;color:#203d35}
+.hint-picker .actions{justify-content:center}
+.hint-picker select{min-height:42px;padding:8px 12px;border:1px solid #84958f;border-radius:6px;background:#fff;font:inherit}
+.hint-result{margin:12px auto 0;padding:12px;max-width:420px;text-align:center;color:#166456;background:#e4f2eb;border:1px solid #b8cfc2;border-radius:8px;font-weight:700}
+#game-info{text-align:center;line-height:1.6;color:#53645f;margin:20px 0 0}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:20px auto}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid #c5cec9;font-size:26px;font-weight:750;border-radius:4px}
+.tile small{font-size:11px}.green{background:#166456;color:white}.yellow{background:#8c650d;color:white}.gray{background:#515d68;color:white}
+.feedback-legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:18px 0;line-height:1.5;font-size:14px;color:#53645f}
+.legend-item{display:inline-flex;align-items:center;gap:9px}
+.legend-swatch{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;border-radius:6px;font-size:17px;font-weight:750}
+#keyboard{max-width:640px;margin:24px auto 28px;text-align:center;touch-action:manipulation}
+#keyboard>div{display:flex;justify-content:center;gap:6px;margin:8px 0}
+#keyboard>div:nth-child(2){padding:0 5%}
+#keyboard button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;min-height:66px;padding:8px 2px;font-size:21px;font-weight:750;background:#e4e9e5;color:#203d35;border:1px solid #cbd5cd;user-select:none}
+#keyboard .key-action{flex:1.6;font-size:15px;background:#d4ded7}
+#keyboard button.green{background:#166456;border-color:#166456;color:white}
+#keyboard button.yellow{background:#8c650d;border-color:#8c650d;color:white}
+#keyboard button.gray{background:#515d68;border-color:#515d68;color:white}
+#keyboard button[data-feedback]::after{font-size:11px;line-height:1;position:absolute;bottom:5px}
+#keyboard button[data-feedback=green]::after{content:'✓'}
+#keyboard button[data-feedback=yellow]::after{content:'↔'}
+#keyboard button[data-feedback=gray]::after{content:'×'}
+.game-options{border-top:1px solid #e5eae5;padding-top:12px;font-size:14px;color:#53645f;line-height:1.6}
+.game-options .check{margin-bottom:0}
+.history-panel{border-top:1px solid #e5eae5;padding-top:24px;margin-top:24px}
+#profile{font-size:14px;color:#53645f;line-height:1.6}
+.history-scroll{max-width:100%;overflow-x:auto;border:1px solid #d6ddd6;border-radius:10px}
+.history-table{width:100%;min-width:520px;border-collapse:collapse;text-align:left;font-size:14px}
+.history-table th{background:#edf1ed;font-weight:650;color:#53645f;white-space:nowrap}
+.history-table th,.history-table td{padding:13px 12px;border-bottom:1px solid #e5eae5;vertical-align:middle}
+.history-table tbody tr:last-child td{border-bottom:0}.history-table tbody tr:hover{background:#f8faf7}
+.history-table th:nth-child(3),.history-table th:nth-child(4),.history-table td:nth-child(3),.history-table td:nth-child(4){text-align:center}
+.history-status{display:inline-block;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:650;white-space:nowrap}
+.status-won{color:#166456;background:#e4f2eb}.status-lost{color:#853c20;background:#fbeee8}
+.status-active{color:#77580b;background:#faf1d9}.status-abandoned{color:#515d68;background:#edf0f2}
+.history-empty{text-align:center;color:#53645f;padding:24px!important}
+.info-button{display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-height:40px;border:1px solid #b8cfc2;border-radius:8px;padding:8px 12px;color:#166456;background:#edf5ef;font:inherit;font-size:14px;font-weight:650}
+.info-button .info-icon{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font-family:Georgia,serif;font-size:17px;font-weight:700}
+.info-button:hover{background:#e4f2eb}
+#how-to-play{width:calc(100% - 32px);max-width:540px;max-height:85vh;overflow-y:auto;border:1px solid #d6ddd6;border-radius:16px;padding:24px;color:#182b39;line-height:1.7;background:#fff}
+#how-to-play::backdrop{background:rgb(24 43 57 / 45%)}
+.help-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.help-heading h2{margin:0}.help-heading form{margin:0}
+#how-to-play ol{padding-left:22px}#how-to-play li+li{margin-top:10px}.help-legend{justify-content:flex-start;padding:14px;background:#f5f7f4;border-radius:8px}
+.site-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #d6ddd6;margin-top:12px}
+.footer-brand{font-size:17px;font-weight:750;text-decoration:none;color:#166456}
+.site-footer p{margin:6px 0 0;font-size:13px}
+.site-footer small{font-size:12px;color:#53645f}
+#more{margin-top:12px}#message{min-height:24px;color:#853c20;line-height:1.5;font-weight:600;text-align:center;font-size:15px;transition:opacity .2s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.tile.shake{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tile.pop{animation:pop .15s ease}
+.language-switch{position:relative;display:flex;align-items:center;margin:0 0 0 auto;color:#203d35}
+.language-switch svg{position:absolute;left:12px;width:21px;height:21px;pointer-events:none}
+.language-switch select{min-height:42px;padding:8px 10px 8px 40px;font:inherit;font-size:14px;color:inherit;background:#edf1ed;border:1px solid #c7d1c9;border-radius:8px;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:600px){
+  header{padding:20px 14px 16px;gap:16px}.header-brand>a{font-size:30px}.header-brand .brand-slogan{font-size:14px}
+  .header-controls{justify-content:flex-end;gap:8px}
+  main{padding:12px}section{padding:18px 12px}footer{padding:16px;font-size:12px}
+  h1{font-size:25px}.game-toolbar{gap:14px}.game-actions{width:100%}.game-actions button{flex:1}
+  .journey-progress{gap:5px}.journey-progress li{padding:8px 3px;font-size:12px}
+  .account-bar{margin-bottom:18px;padding-bottom:12px}
+  #board{max-width:310px;gap:6px}#game-info{font-size:14px}
+  #keyboard{margin-top:20px}#keyboard>div{gap:4px;margin:6px 0}
+  #keyboard button{min-height:60px;font-size:18px;border-radius:6px}
+  #keyboard .key-action{font-size:12px;flex:1.65}
+  .language-switch select{font-size:13px}
+}

@@ -1,0 +1,4 @@
+cluster_id,current_strategy,mapping_condition,evidence,risk
+0,do_not_push_hint,high_performance_hint_light role in artifact,Frozen artifact policy; training code role heuristic,Hint button remains available; strategy only changes UI emphasis.
+1,proactive_optional_hint,needs_support role in artifact,Trainer assigns lowest training win-rate cluster as support,No measured intervention benefit; training lineage partial.
+2,keep_hint_available,high_performance_hint_heavy role in artifact,Remaining training clusters ordered by hint_game_rate,Same secondary UI treatment as do_not_push_hint.

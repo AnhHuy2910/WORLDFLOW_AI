@@ -1,0 +1,158 @@
+{
+  "counts": {
+    "events": 22743,
+    "feature_windows": 370,
+    "games": 4205,
+    "guesses": 13578,
+    "hints": 755,
+    "players": 100,
+    "wallet_transactions": 1510
+  },
+  "created_at": "2026-11-25T14:01:02.075794+07:00",
+  "dataset_version": "phase7.6-controlled-synthetic-v2.1-test-only",
+  "dictionary": {
+    "allowed_guess_count": 55,
+    "distribution_limit": "Small test-only dictionary; not representative of the application's full answer/guess dictionary.",
+    "frequency_values_present": false,
+    "license": "NOT_SPECIFIED",
+    "path": "data/curated_words.csv",
+    "provenance": "Project-curated test dictionary; README identifies it as a small project dictionary retained for testing and early development.",
+    "role": "TEST_ONLY",
+    "sha256": "0d1e0aae0668bab61529bf61eb7f8a620060f1d00a19b820d60e91720a885985",
+    "solution_count": 50,
+    "solutions_by_difficulty": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10
+    }
+  },
+  "execution_provenance_note": "The cohort and five-feature matrix were generated with the V2.1 build_dataset and Phase 6 aggregate logic. Later runner edits added charts, per-cluster unique-player counts, and fixed-assignment player-subsampling diagnostics; they did not change generated records, feature formulas, model input, scaler, centroids, or predicted labels.",
+  "feature_formula_version": "Phase 6 aggregate_kmeans_features; window_size=10; non_overlapping; population_std",
+  "feature_order": [
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate"
+  ],
+  "generator_version": "synthetic-v2.1",
+  "limitations": [
+    "Test-only dictionary; not representative of the application's full dictionary.",
+    "Synthetic results are not evidence of human behavior or real-player model performance.",
+    "KMeans training lineage remains unverified."
+  ],
+  "quality": {
+    "generator_integrity_validator": "PASS",
+    "offline_link_checks": {
+      "all_guess_ids_present": true,
+      "broken_links": {
+        "events_game": 0,
+        "events_player": 0,
+        "games_player": 0,
+        "games_solution": 0,
+        "guesses_game": 0,
+        "hints_game": 0,
+        "wallet_game": 0,
+        "wallet_player": 0
+      },
+      "duplicate_ids": {
+        "events": 0,
+        "games": 0,
+        "guesses": 0,
+        "hints": 0,
+        "players": 0,
+        "wallet_transactions": 0
+      },
+      "games_with_multiple_hints": 0,
+      "games_without_guesses": 0,
+      "guess_elapsed_ms": {
+        "negative": 0,
+        "null": 0,
+        "zero": 0
+      },
+      "unmatched_guess_events": 0
+    },
+    "status": "PASS"
+  },
+  "report_chart_sha256": {
+    "figures/feature_distributions.png": "a4d2d2a168cfa218c835da3d8f836cec8f297f80a1d942ca6dc5d99a90f82028",
+    "figures/kmeans_cluster_diagnostics.png": "69eae27162c70e0014abc12da8d80f016e6ff750f0d9201c8aed234421073017",
+    "figures/synthetic_behavior_distributions.png": "d8c829f75ec168a6a918a3e3d0f9f731c522395b7e35aa75df69418b0215ef15"
+  },
+  "report_charts": [
+    "figures/synthetic_behavior_distributions.png",
+    "figures/feature_distributions.png",
+    "figures/kmeans_cluster_diagnostics.png"
+  ],
+  "reproducibility": {
+    "feature_matrix_sha256_run_1": "4fc646055c0f0d14d0a10dd77136dd14cb09fe8c996508f55a0726dd349e2193",
+    "feature_matrix_sha256_run_2": "4fc646055c0f0d14d0a10dd77136dd14cb09fe8c996508f55a0726dd349e2193",
+    "non_behavioral_player_created_at_not_exported": true,
+    "password_hashes_excluded": true,
+    "semantic_entity_hashes_run_1": {
+      "allowed_guesses.jsonl": "e5c4bf3dc23fbe2d27637a91a4ae0a8ee4fb1b3786e241b561194cfc132c9841",
+      "events.jsonl": "783d2445ab184d5a7f9d1303c8ad127198f0f6aa9556a9ade02899cd4478461d",
+      "games.jsonl": "9ba36d9f523b74f991db6bf8731b7c569472a69d6a96a574ce15c0d944cfd55c",
+      "guesses.jsonl": "19b12e32ae54b325392f4d6cdb326c421c37dec7fbed20b7d8de8be15bf5060e",
+      "hints.jsonl": "a04fbe713e610b04c7048696ee473684a2367298ae7cce247b466e30b0e31495",
+      "players.jsonl": "2b5077ff3c9e5bcb37dbe5d2b5e94bbf918bbce20e476c668ed83ba6ca2b4c5c",
+      "solutions.jsonl": "6437b98c4508f9c77b44c893b4f00262648fcb1b3da968b63a5a020ea4636f73",
+      "wallet_transactions.jsonl": "ad857ded03c3db6d3a0b1b0a7096ef61d3dc7275fc7ff06c3f1c894cc6e20524"
+    },
+    "semantic_entity_hashes_run_2": {
+      "allowed_guesses.jsonl": "e5c4bf3dc23fbe2d27637a91a4ae0a8ee4fb1b3786e241b561194cfc132c9841",
+      "events.jsonl": "783d2445ab184d5a7f9d1303c8ad127198f0f6aa9556a9ade02899cd4478461d",
+      "games.jsonl": "9ba36d9f523b74f991db6bf8731b7c569472a69d6a96a574ce15c0d944cfd55c",
+      "guesses.jsonl": "19b12e32ae54b325392f4d6cdb326c421c37dec7fbed20b7d8de8be15bf5060e",
+      "hints.jsonl": "a04fbe713e610b04c7048696ee473684a2367298ae7cce247b466e30b0e31495",
+      "players.jsonl": "2b5077ff3c9e5bcb37dbe5d2b5e94bbf918bbce20e476c668ed83ba6ca2b4c5c",
+      "solutions.jsonl": "6437b98c4508f9c77b44c893b4f00262648fcb1b3da968b63a5a020ea4636f73",
+      "wallet_transactions.jsonl": "ad857ded03c3db6d3a0b1b0a7096ef61d3dc7275fc7ff06c3f1c894cc6e20524"
+    },
+    "status": "PASS"
+  },
+  "seed": 20261114,
+  "sha256": {
+    "run_1/allowed_guesses.jsonl": "e5c4bf3dc23fbe2d27637a91a4ae0a8ee4fb1b3786e241b561194cfc132c9841",
+    "run_1/events.jsonl": "783d2445ab184d5a7f9d1303c8ad127198f0f6aa9556a9ade02899cd4478461d",
+    "run_1/feature_lineage.jsonl": "7df30c83831578d35b5b801c82082354aa8ea4c2c7ad1b1de1d43923926cb24d",
+    "run_1/feature_snapshot.csv": "4fc646055c0f0d14d0a10dd77136dd14cb09fe8c996508f55a0726dd349e2193",
+    "run_1/games.jsonl": "9ba36d9f523b74f991db6bf8731b7c569472a69d6a96a574ce15c0d944cfd55c",
+    "run_1/guesses.jsonl": "19b12e32ae54b325392f4d6cdb326c421c37dec7fbed20b7d8de8be15bf5060e",
+    "run_1/hints.jsonl": "a04fbe713e610b04c7048696ee473684a2367298ae7cce247b466e30b0e31495",
+    "run_1/players.jsonl": "2b5077ff3c9e5bcb37dbe5d2b5e94bbf918bbce20e476c668ed83ba6ca2b4c5c",
+    "run_1/solutions.jsonl": "6437b98c4508f9c77b44c893b4f00262648fcb1b3da968b63a5a020ea4636f73",
+    "run_1/wallet_transactions.jsonl": "ad857ded03c3db6d3a0b1b0a7096ef61d3dc7275fc7ff06c3f1c894cc6e20524",
+    "run_2/allowed_guesses.jsonl": "e5c4bf3dc23fbe2d27637a91a4ae0a8ee4fb1b3786e241b561194cfc132c9841",
+    "run_2/events.jsonl": "783d2445ab184d5a7f9d1303c8ad127198f0f6aa9556a9ade02899cd4478461d",
+    "run_2/feature_lineage.jsonl": "7df30c83831578d35b5b801c82082354aa8ea4c2c7ad1b1de1d43923926cb24d",
+    "run_2/feature_snapshot.csv": "4fc646055c0f0d14d0a10dd77136dd14cb09fe8c996508f55a0726dd349e2193",
+    "run_2/games.jsonl": "9ba36d9f523b74f991db6bf8731b7c569472a69d6a96a574ce15c0d944cfd55c",
+    "run_2/guesses.jsonl": "19b12e32ae54b325392f4d6cdb326c421c37dec7fbed20b7d8de8be15bf5060e",
+    "run_2/hints.jsonl": "a04fbe713e610b04c7048696ee473684a2367298ae7cce247b466e30b0e31495",
+    "run_2/players.jsonl": "2b5077ff3c9e5bcb37dbe5d2b5e94bbf918bbce20e476c668ed83ba6ca2b4c5c",
+    "run_2/solutions.jsonl": "6437b98c4508f9c77b44c893b4f00262648fcb1b3da968b63a5a020ea4636f73",
+    "run_2/wallet_transactions.jsonl": "ad857ded03c3db6d3a0b1b0a7096ef61d3dc7275fc7ff06c3f1c894cc6e20524"
+  },
+  "source_files": {
+    "dictionary_parser": {
+      "path": "backend/import_data.py::dictionary_rows",
+      "sha256": "ade99b6f1fe19acc7d3545a355e170a2c70be0f368f4794b2e974bf765531ab8"
+    },
+    "feature_aggregator": {
+      "path": "backend/services/real_personalization.py::aggregate_kmeans_features",
+      "sha256": "0fb754bd0c00a6757ad76e7bf1f4b1a2d18fda0e78e3921f33e7fac9578cf12b"
+    },
+    "generator": {
+      "path": "pipelines/seed_synthetic_v2.py",
+      "sha256": "a048924aa1383ad5409bdb4517e801aba0730cabb872c2897342040642dfd9a7"
+    },
+    "offline_runner": {
+      "hash_scope": "Current evaluation/report runner; generation-run hash was not persisted before report-only diagnostics were added.",
+      "path": "pipelines/run_phase7_6_offline_validation.py",
+      "sha256": "1202a0b297fd8b25a34b16dedec155175b62d64169e129b3c0ae42a72c86d016"
+    }
+  }
+}

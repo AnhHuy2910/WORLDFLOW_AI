@@ -1,0 +1,7 @@
+{
+  "dataset_sha256": null,
+  "evaluation_windows": null,
+  "reason": "No verified offline Synthetic V2.1 snapshot with Guess.elapsed_ms and linked Hint records is available. The current generator requires PostgreSQL even in dry-run mode.",
+  "status": "NOT_CREATED",
+  "synthetic_dataset_created": false
+}

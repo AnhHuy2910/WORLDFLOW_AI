@@ -1,0 +1,31 @@
+{
+  "after_inference_sha256": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "artifact_unchanged": true,
+  "before_sha256": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "cluster_centers_shape": [
+    3,
+    5
+  ],
+  "components_after": {
+    "centroids": "e1500faca39b7f3bd002528a903039fa5f3629fd05f70f51923fa7d19b08e9ca",
+    "scaler_mean": "3fcd009dab70925a63696ebeedb8272d96051ec12074b6482009fbf661fefaeb",
+    "scaler_scale": "2238427c97d58e02c2727aaf5a080bff3485e42ca34b4679f424db0380957818"
+  },
+  "components_before": {
+    "centroids": "e1500faca39b7f3bd002528a903039fa5f3629fd05f70f51923fa7d19b08e9ca",
+    "scaler_mean": "3fcd009dab70925a63696ebeedb8272d96051ec12074b6482009fbf661fefaeb",
+    "scaler_scale": "2238427c97d58e02c2727aaf5a080bff3485e42ca34b4679f424db0380957818"
+  },
+  "expected_sha256": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "feature_order": [
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate"
+  ],
+  "post_run_sha256": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "scaler_and_centroids_unchanged": true,
+  "scaler_n_features_in": 5,
+  "training_or_refit_performed": false
+}

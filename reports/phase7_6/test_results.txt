@@ -1,0 +1,6 @@
+Final isolated regression command: 86 passed, 0 failed, 0 skipped, 0 warnings; PYTEST_EXIT_CODE=0.
+Included: 10 Phase 7.6 end-to-end tests; 76 Phase 7.1?7.5, Phase 7 evaluation, and real-personalization pure unit tests.
+Python AST/compile: 4 changed Python files parsed and compiled in memory; PY_COMPILE_EXIT_CODE=0.
+Runner: .venv-model-v2 Python, -B, --noconftest, plugin autoload disabled, cache provider disabled, temporary basetemp inside workspace.
+NOT RUN: full suite, PostgreSQL tests, SQLite/API Hint tests, lazy-loading API import test.
+Earlier attempts: pytest default temp root was permission denied; a first in-workspace test run exposed a slow O(n^2) local quality loop and was interrupted. The audit loop was indexed and the final run passed.

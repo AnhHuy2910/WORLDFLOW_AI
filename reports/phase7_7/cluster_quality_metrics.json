@@ -1,0 +1,214 @@
+{
+  "status": "RECOMPUTED_MATCH",
+  "rows": 370,
+  "dataset": "Phase 7.6 controlled synthetic test-only",
+  "snapshot_sha256": "4fc646055c0f0d14d0a10dd77136dd14cb09fe8c996508f55a0726dd349e2193",
+  "manifest_sha256": "4fc646055c0f0d14d0a10dd77136dd14cb09fe8c996508f55a0726dd349e2193",
+  "snapshot_matches_manifest": true,
+  "feature_order": [
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate"
+  ],
+  "counts": {
+    "0": 157,
+    "1": 32,
+    "2": 181
+  },
+  "stored_counts": {
+    "0": 157,
+    "1": 32,
+    "2": 181
+  },
+  "counts_match": true,
+  "metrics": {
+    "silhouette_score": 0.17538868391914722,
+    "davies_bouldin_index": 1.4219165341668194,
+    "calinski_harabasz_index": 107.9646680789503
+  },
+  "stored_metrics": {
+    "calinski_harabasz_index": 107.9646680789503,
+    "davies_bouldin_index": 1.4219165341668194,
+    "silhouette_score": 0.17538868391914722,
+    "status": "EVALUATED"
+  },
+  "absolute_differences": {
+    "silhouette": 0.0,
+    "davies_bouldin": 0.0,
+    "calinski_harabasz": 0.0
+  },
+  "feature_stats": {
+    "win_rate": {
+      "n": 370,
+      "mean": 0.9202702702702703,
+      "std_population": 0.1052406890402029,
+      "median": 1.0,
+      "p10": 0.8,
+      "p25": 0.9,
+      "p75": 1.0,
+      "p90": 1.0,
+      "min": 0.3,
+      "max": 1.0,
+      "null": 0
+    },
+    "avg_guesses": {
+      "n": 370,
+      "mean": 3.223783783783783,
+      "std_population": 0.6077221598072742,
+      "median": 3.2,
+      "p10": 2.5,
+      "p25": 2.7,
+      "p75": 3.6,
+      "p90": 4.1,
+      "min": 1.9,
+      "max": 5.5,
+      "null": 0
+    },
+    "guess_variability": {
+      "n": 370,
+      "mean": 1.2801606469565552,
+      "std_population": 0.32072479426986933,
+      "median": 1.3266499161421599,
+      "p10": 0.8,
+      "p25": 1.0770329614269007,
+      "p75": 1.5099559462816168,
+      "p90": 1.676305461424021,
+      "min": 0.4,
+      "max": 1.9519221295943134,
+      "null": 0
+    },
+    "avg_guess_time_ms": {
+      "n": 370,
+      "mean": 157973.25675675675,
+      "std_population": 22066.207263021355,
+      "median": 155867.5,
+      "p10": 130645.83333333333,
+      "p25": 140863.3333333333,
+      "p75": 173962.9166666667,
+      "p90": 187263.0,
+      "min": 108100.0,
+      "max": 214655.0,
+      "null": 0
+    },
+    "hint_game_rate": {
+      "n": 370,
+      "mean": 0.17891891891891892,
+      "std_population": 0.19239295070223425,
+      "median": 0.1,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p75": 0.3,
+      "p90": 0.5,
+      "min": 0.0,
+      "max": 0.9,
+      "null": 0
+    }
+  },
+  "profiles": {
+    "0": {
+      "windows": 157,
+      "proportion": 0.4243243243243243,
+      "features": {
+        "win_rate": {
+          "mean": 0.9726114649681532,
+          "median": 1.0,
+          "std_population": 0.04869175758883156
+        },
+        "avg_guesses": {
+          "mean": 2.945859872611465,
+          "median": 2.9,
+          "std_population": 0.4817021896074329
+        },
+        "guess_variability": {
+          "mean": 1.059155565013089,
+          "median": 1.0954451150103321,
+          "std_population": 0.2657251799649576
+        },
+        "avg_guess_time_ms": {
+          "mean": 146012.31422505307,
+          "median": 144375.0,
+          "std_population": 18222.33504723231
+        },
+        "hint_game_rate": {
+          "mean": 0.059235668789808925,
+          "median": 0.0,
+          "std_population": 0.09965252625440024
+        }
+      }
+    },
+    "1": {
+      "windows": 32,
+      "proportion": 0.08648648648648649,
+      "features": {
+        "win_rate": {
+          "mean": 0.7,
+          "median": 0.7,
+          "std_population": 0.12247448713915891
+        },
+        "avg_guesses": {
+          "mean": 4.35625,
+          "median": 4.3,
+          "std_population": 0.3463537750624353
+        },
+        "guess_variability": {
+          "mean": 1.5623836069886654,
+          "median": 1.606225774829855,
+          "std_population": 0.19256807786621233
+        },
+        "avg_guess_time_ms": {
+          "mean": 187158.07291666666,
+          "median": 189160.8333333333,
+          "std_population": 12634.552169583738
+        },
+        "hint_game_rate": {
+          "mean": 0.09062500000000001,
+          "median": 0.05,
+          "std_population": 0.10711960313126631
+        }
+      }
+    },
+    "2": {
+      "windows": 181,
+      "proportion": 0.4891891891891892,
+      "features": {
+        "win_rate": {
+          "mean": 0.9138121546961328,
+          "median": 0.9,
+          "std_population": 0.083284429552315
+        },
+        "avg_guesses": {
+          "mean": 3.2646408839778998,
+          "median": 3.3,
+          "std_population": 0.4869212198606668
+        },
+        "guess_variability": {
+          "mean": 1.4219654157084702,
+          "median": 1.4317821063276353,
+          "std_population": 0.25673899005648787
+        },
+        "avg_guess_time_ms": {
+          "mean": 163188.47145488032,
+          "median": 164775.0,
+          "std_population": 19422.42702583599
+        },
+        "hint_game_rate": {
+          "mean": 0.2983425414364641,
+          "median": 0.3,
+          "std_population": 0.19224614117833677
+        }
+      }
+    }
+  },
+  "distance": {
+    "nearest_mean": 2.8461857706059366,
+    "nearest_median": 2.742726117488078,
+    "nearest_p95": 4.386736937840729,
+    "nearest_max": 5.968285320982056,
+    "second_mean": 3.455302877715758,
+    "margin_mean": 0.6091171071098208
+  },
+  "no_refit": true,
+  "interpretation": "Metrics describe separation/dispersion, not gameplay effect."
+}

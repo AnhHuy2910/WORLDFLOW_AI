@@ -1,0 +1,13 @@
+dataset,provenance,rows,players,games,real_inference_eligible,status
+synthetic_raw_01,synthetic,5000,100,5000,no,INVENTORIED
+synthetic_raw_02,synthetic,5000,100,5000,no,INVENTORIED
+synthetic_clean_01,synthetic,5000,100,5000,no,INVENTORIED
+synthetic_features_01,synthetic,5000,100,5000,no,INVENTORIED
+synthetic_split_01,synthetic,5000,100,5000,no,INVENTORIED
+unverified_raw_wordle_file,unknown,NOT INSPECTED,NOT INSPECTED,NOT COMPUTED,no,QUARANTINED: provenance/license not verified
+postgresql_exports,unknown,NOT AVAILABLE,NOT AVAILABLE,NOT COMPUTED,no,BLOCKED: no explicitly verified read-only export; database connection not attempted
+extrajeff_data,unknown,NOT AVAILABLE,NOT AVAILABLE,NOT COMPUTED,no,NOT FOUND; repository search
+Logistic Regression holdout artifact,synthetic,70 test rows,10 holdout players,70 test rows,no,EXISTING TEST METRICS; NOT RERUN
+Random Forest holdout artifact,synthetic,70 test rows,10 holdout players,70 test rows,no,EXISTING TEST METRICS; NOT RERUN
+legacy_personalization_output:player_predictions.csv,synthetic_or_unverified_legacy,NOT READ,NOT READ,NOT COMPUTED,no,QUARANTINED: direct identifier artifacts; excluded
+legacy_personalization_output:window_predictions.csv,synthetic_or_unverified_legacy,NOT READ,NOT READ,NOT COMPUTED,no,QUARANTINED: direct identifier artifacts; excluded

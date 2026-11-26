@@ -1,0 +1,14 @@
+# Phase 7.6 ? KMeans V2 evaluation
+
+Inference used the existing artifact and fitted StandardScaler as transform-only; no training or refitting was performed.
+
+- Evaluation: 370 windows from 100 synthetic players; feature order `win_rate, avg_guesses, guess_variability, avg_guess_time_ms, hint_game_rate`.
+- Clusters used: 3/3; per-cluster windows and distinct players: `[{"cluster": 0, "count": 157, "proportion": 0.4243243243243243, "unique_players": 65}, {"cluster": 1, "count": 32, "proportion": 0.08648648648648649, "unique_players": 16}, {"cluster": 2, "count": 181, "proportion": 0.4891891891891892, "unique_players": 73}]`. Players may appear in multiple clusters across different windows.
+- Nearest centroid distance mean/median/p95/max: `{"max": 5.968285320982056, "mean": 2.8461857706059366, "median": 2.742726117488078, "p95": 4.386736937840728}`.
+- Distance margin: `{"mean": 0.6091171071098209, "median": 0.5402558180723454, "p95": 1.5740666299361905}`.
+- Feature contributions: `{"avg_guess_time_ms": {"mean_squared_distance_contribution": 0.8810017769249681, "proportion": 0.09903368898423355}, "avg_guesses": {"mean_squared_distance_contribution": 5.265552352403998, "proportion": 0.5919024088899068}, "guess_variability": {"mean_squared_distance_contribution": 1.5297909249256323, "proportion": 0.17196428274955777}, "hint_game_rate": {"mean_squared_distance_contribution": 0.8720277894749567, "proportion": 0.09802492021060538}, "win_rate": {"mean_squared_distance_contribution": 0.3476077661134857, "proportion": 0.039074699165696454}}`.
+- Cluster quality metrics: `{"calinski_harabasz_index": 107.9646680789503, "davies_bouldin_index": 1.4219165341668194, "silhouette_score": 0.17538868391914722, "status": "EVALUATED"}`. A score here is not evidence of model utility.
+- Player subsampling: `{"full_cohort_cluster_share": [0.4243243243243243, 0.08648648648648649, 0.4891891891891892], "method": "100 deterministic 80%-player subsamples; fixed artifact assignments; total variation distance of window cluster proportions versus full cohort; no model refit.", "players": 100, "repeats": 100, "sample_fraction": 0.8, "seed": 20261114, "status": "EVALUATED", "total_variation_max": 0.06364818426674096, "total_variation_mean": 0.019653627753698163, "total_variation_median": 0.017185199793895444, "total_variation_p95": 0.041272570239731236}`. This measures cluster-share variation under player subsampling with fixed assignments; it is not refit/model stability.
+- Phase 7.1 comparison: Cluster 0 was 100% of 500 windows; elapsed-time and Hint means were zero. Here Cluster 0 is 42.4%, mean elapsed is 157973 ms, mean Hint game rate is 17.9%, and 3 clusters are used.
+- Training lineage remains unverified. This small test-only dictionary does not establish production distribution shift or real-player performance.
+- See `figures/kmeans_cluster_diagnostics.png`.

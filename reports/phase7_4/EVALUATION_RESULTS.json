@@ -1,0 +1,17 @@
+{
+  "cluster_metrics": "NOT RUN",
+  "eligible": false,
+  "missing_manifest_requirements": [
+    "manifest_version",
+    "synthetic_dataset_type",
+    "exact_v2_1_provenance",
+    "feature_order",
+    "verified_per_guess_elapsed",
+    "verified_hint_behavior",
+    "identifier_free",
+    "content_hash"
+  ],
+  "players": null,
+  "status": "NOT RUN \u2014 no verified feature-complete source dataset",
+  "windows": null
+}

@@ -1,0 +1,130 @@
+{
+  "sha256": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "expected_sha256": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "matches": true,
+  "model_type": "KMeans",
+  "version": "2.0.0",
+  "features": [
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate"
+  ],
+  "model": {
+    "clusters": 3,
+    "n_features": 5,
+    "center_shape": [
+      3,
+      5
+    ],
+    "algorithm": "lloyd",
+    "init": "k-means++",
+    "n_init": 20,
+    "random_state": 42,
+    "inertia": 1132.701551132489
+  },
+  "scaler": {
+    "mean": [
+      0.8299212598425196,
+      4.360892388451443,
+      1.2107357973909687,
+      157298.64391951007,
+      0.20551181102362207
+    ],
+    "scale": [
+      0.15231285697016125,
+      0.48555862946247424,
+      0.2276738112939774,
+      20792.26020552902,
+      0.18947659082172555
+    ],
+    "variance": [
+      0.023199206398412803,
+      0.23576718264547636,
+      0.05183536434912563,
+      432318084.4544257,
+      0.03590137846942361
+    ],
+    "finite": true,
+    "positive_scales": true
+  },
+  "centroids_standardized": [
+    [
+      0.5317888587910437,
+      -0.257971328162911,
+      -0.38284262781495004,
+      -0.5954246559490473,
+      -0.5295609172371364
+    ],
+    [
+      -1.1073260782856937,
+      0.9841166880635684,
+      0.03468684578684882,
+      1.041771567679755,
+      -0.114673940171753
+    ],
+    [
+      0.31647847145906877,
+      -0.6703118882782219,
+      0.6537955974735559,
+      -0.12534118622207044,
+      1.0924209058158993
+    ]
+  ],
+  "centroids_original": [
+    [
+      0.9109195402298851,
+      4.235632183908046,
+      1.1235725571905373,
+      144918.4195402299,
+      0.1051724137931035
+    ],
+    [
+      0.6612612612612612,
+      4.838738738738739,
+      1.218633083773027,
+      178959.4294294294,
+      0.1837837837837838
+    ],
+    [
+      0.878125,
+      4.035416666666666,
+      1.3595879328749962,
+      154692.51736111112,
+      0.4125
+    ]
+  ],
+  "training_metadata": {
+    "algorithm": "KMeans",
+    "n_clusters": 3,
+    "n_rows": 381,
+    "random_state": 42,
+    "silhouette_score": 0.2270300970054841,
+    "source": "artifacts\\personalization_evaluation\\window_predictions.csv"
+  },
+  "cluster_mapping": {
+    "1": "needs_support",
+    "2": "high_performance_hint_heavy",
+    "0": "high_performance_hint_light"
+  },
+  "policy_config": {
+    "1": {
+      "policy": "support",
+      "difficulty_change": -1,
+      "hint_strategy": "proactive_optional_hint"
+    },
+    "2": {
+      "policy": "maintain",
+      "difficulty_change": 0,
+      "hint_strategy": "keep_hint_available"
+    },
+    "0": {
+      "policy": "challenge",
+      "difficulty_change": 1,
+      "hint_strategy": "do_not_push_hint"
+    }
+  },
+  "runtime_sklearn": "1.9.1",
+  "load_warnings": []
+}

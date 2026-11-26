@@ -1,0 +1,8 @@
+area,status,result
+real_player_export,BLOCKED,No approved de-identified Phase 6 export is available
+real_player_counts,NOT EVALUATED,Requires a verified real-player export
+consent_and_eligibility,NOT EVALUATED,Requires Phase 6 Product Personalization consent evidence
+cluster_metrics,NOT EVALUATED,Requires eligible real-player feature windows
+behavioral_analysis,NOT EVALUATED,Requires eligible real-player game records
+personalization_effectiveness,NOT EVALUATED,No real-player observational or experimental data
+postgres_integration,BLOCKED / NOT RUN,No database target was verified or contacted

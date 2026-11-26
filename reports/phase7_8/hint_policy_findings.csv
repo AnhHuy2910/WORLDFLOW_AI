@@ -1,0 +1,8 @@
+finding_id,category,severity,description,evidence,recommendation
+HP-01,Policy execution,Medium,Cluster strategy only changes frontend prompt/button emphasis; backend Hint action is identical.,frontend/hint-strategy.js; backend/main.py use_hint,Clarify whether strategy is presentation-only or should affect timing/availability.
+HP-02,Semantic validity,Medium,"Cluster roles are training heuristics, not externally validated behavioral labels.",pipelines/train_personalization.py assign_cluster_roles; Phase 7.7,Do not claim real-player meaning/effectiveness.
+HP-03,Timing,Low,Hint can be requested before any guess or near terminal state; no elapsed-time/turn gate.,backend/main.py use_hint,Current behavior is user-controlled; product intent remains unvalidated.
+HP-04,Frequency,Low,One per game; no cooldown/day/player cap.,backend/main.py; backend/models.py Hint,Retain existing one-per-game contract and test PostgreSQL concurrency separately.
+HP-05,Content integrity,Medium,"Missing Solution reference yields dereference failure, not explicit domain response.",backend/main.py use_hint,Consider explicit handling later; normal FK should prevent it.
+HP-06,Journey isolation,PASS,Journey selects actual difficulty; KMeans changes are metadata and marked unapplied.,backend/main.py create_game,Keep boundary.
+HP-07,Consent/provenance,PASS-static-unit,Real branch requires explicit provenance and current Product Personalization consent; research is separate.,real_personalization.py; tests/test_real_personalization.py,Runtime/PostgreSQL not tested.

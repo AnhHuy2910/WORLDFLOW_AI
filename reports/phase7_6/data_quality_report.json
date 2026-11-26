@@ -1,0 +1,29 @@
+{
+  "all_guess_ids_present": true,
+  "broken_links": {
+    "events_game": 0,
+    "events_player": 0,
+    "games_player": 0,
+    "games_solution": 0,
+    "guesses_game": 0,
+    "hints_game": 0,
+    "wallet_game": 0,
+    "wallet_player": 0
+  },
+  "duplicate_ids": {
+    "events": 0,
+    "games": 0,
+    "guesses": 0,
+    "hints": 0,
+    "players": 0,
+    "wallet_transactions": 0
+  },
+  "games_with_multiple_hints": 0,
+  "games_without_guesses": 0,
+  "guess_elapsed_ms": {
+    "negative": 0,
+    "null": 0,
+    "zero": 0
+  },
+  "unmatched_guess_events": 0
+}

@@ -1,0 +1,66 @@
+{
+  "centroids_standardized_space": [
+    [
+      0.5317888587910437,
+      -0.257971328162911,
+      -0.38284262781495004,
+      -0.5954246559490473,
+      -0.5295609172371364
+    ],
+    [
+      -1.1073260782856937,
+      0.9841166880635684,
+      0.03468684578684882,
+      1.041771567679755,
+      -0.114673940171753
+    ],
+    [
+      0.31647847145906877,
+      -0.6703118882782219,
+      0.6537955974735559,
+      -0.12534118622207044,
+      1.0924209058158993
+    ]
+  ],
+  "centroids_unchanged": true,
+  "cluster_count": 3,
+  "feature_contract_match": true,
+  "feature_order": [
+    "win_rate",
+    "avg_guesses",
+    "guess_variability",
+    "avg_guess_time_ms",
+    "hint_game_rate"
+  ],
+  "feature_order_unchanged": true,
+  "model_training_performed": false,
+  "scaler_mean": [
+    0.8299212598425196,
+    4.360892388451443,
+    1.2107357973909687,
+    157298.64391951007,
+    0.20551181102362207
+  ],
+  "scaler_parameters_unchanged": true,
+  "scaler_scale": [
+    0.15231285697016125,
+    0.48555862946247424,
+    0.2276738112939774,
+    20792.26020552902,
+    0.18947659082172555
+  ],
+  "sha256_after": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "sha256_before": "143dd89bb8a82e64ec0e1688ff6c090a7350ec7b84730958478d9dc1330326ef",
+  "stored_inertia": 1132.701551132489,
+  "stored_silhouette": 0.2270300970054841,
+  "training_metadata": {
+    "algorithm": "KMeans",
+    "n_clusters": 3,
+    "n_rows": 381,
+    "random_state": 42,
+    "silhouette_score": 0.2270300970054841,
+    "source": "artifacts\\personalization_evaluation\\window_predictions.csv"
+  },
+  "unchanged": true,
+  "version": "2.0.0"
+}

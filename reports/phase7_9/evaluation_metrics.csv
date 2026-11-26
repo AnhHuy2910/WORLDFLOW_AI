@@ -1,0 +1,11 @@
+metric,formula,analysis_unit,required_data,current_availability,interpretation_risk
+Hint CTA click rate,unique hint_cta_clicked games / unique Hint CTA exposures,game; cluster by player assignment for inference,Frontend exposure/click events plus stable game/variant; not currently recorded,No current source for CTA exposure/click. Requires telemetry and governance approval.,"Clicks measure interaction, not benefit; repeated impressions need dedupe."
+Hint request rate,games with hint_used / eligible games exposed,game,Event.event_type=hint_used; exposure denominator needs UI event,Hint usage event exists; exposure does not.,A game created is only a proxy for rendered exposure.
+Hint usage rate by cluster,games with >=1 hint_used / games assigned stable cluster,"game, stratified by cluster",game.decision_json cluster/stable_cluster and hint_used event,Cluster metadata and Hint event exist for personalized games.,Cluster is not randomized; confounding by player behavior.
+Hint timing,guess_index before Hint; seconds from started_at to Hint.created_at,"game, summarized by cluster/variant","Hint.created_at, Guess.created_at/guess_index, Game.started_at",Stored fields exist.,Timestamp ties/order must be specified; descriptive only.
+Game completion rate,won + lost / matured started games,game,"Game.status, started_at, ended_at",Stored operational data.,Right censoring: exclude games without sufficient follow-up; separate abandon.
+Win rate,won / (won + lost),"game, stratified by assigned variant",Game.status,Stored.,Secondary outcome only; difficulty and exposure affect it.
+Average guesses,mean guesses per won/lost game,game,Guess.game_id/index and terminal Game status,Stored.,Conditioning on completion can bias; report abandon separately.
+Game duration,mean ended_at - started_at for won/lost games,game,Game.started_at/ended_at,Stored timezone-aware timestamps.,Abandoned games should be reported separately; skew/outliers.
+Hint abandonment rate,hinted games later abandoned / hinted games,game,"Hint.created_at, Game.status/ended_at",Fields exist.,Temporal association does not show Hint caused abandonment.
+UI interaction rate,games with any deliberate Hint CTA interaction / exposed games,game,Frontend interaction/exposure events required,Not currently available.,Do not infer CTA interaction from hint_used; it omits canceled picker opens.

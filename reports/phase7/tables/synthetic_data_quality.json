@@ -1,0 +1,64 @@
+{
+  "dataset": "synthetic_clean_01",
+  "generated_at_utc": "2026-11-25T03:39:42.218685+00:00",
+  "manifest_as_of": "2026-11-02T16:59:59+00:00",
+  "quality": {
+    "columns": [
+      "source",
+      "player_id",
+      "game_id",
+      "status",
+      "difficulty",
+      "started_at",
+      "ended_at",
+      "guess_count",
+      "hint_count",
+      "elapsed_capped",
+      "policy_version",
+      "validation_errors",
+      "validation_status",
+      "target_is_win",
+      "target_trial_on_win",
+      "duration_ms",
+      "input_copies",
+      "clean_schema_version",
+      "ingested_at"
+    ],
+    "difficulty_counts": {
+      "1": 988,
+      "2": 1059,
+      "3": 1002,
+      "4": 988,
+      "5": 963
+    },
+    "duplicate_rows": 0,
+    "errors": {
+      "duplicate_full_rows": 0,
+      "duplicate_game_key": 0,
+      "duplicate_player_game_key": 0,
+      "impossible_timestamps": 0,
+      "invalid_difficulty": 0,
+      "invalid_guess_count": 0,
+      "invalid_hint_count": 0,
+      "invalid_status": 0,
+      "invalid_target": 0,
+      "missing_timestamps": 0,
+      "negative_duration": 0,
+      "status_target_conflict": 0
+    },
+    "invalid_rows": 0,
+    "missing_cells": 1201,
+    "status_counts": {
+      "lost": 1201,
+      "won": 3799
+    },
+    "target_counts": {
+      "0": 1201,
+      "1": 3799
+    },
+    "total_rows": 5000,
+    "unique_games": 5000,
+    "unique_players": 100,
+    "valid_rows": 5000
+  }
+}
