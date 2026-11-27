@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     enable_ephemeral_evidence_key: bool = False
     database_url: str = "postgresql+psycopg://localhost/wordflow"
     cookie_secure: bool = False
-    allowed_origins: list[str] = ["http://localhost:8000", "http://127.0.0.1:8000", "https://worldflow-ai-history-lilac.vercel.app"]
+    allowed_origins: list[str] = ["http://localhost:8000", "http://127.0.0.1:8000", "https://worldflow-ai-history.vercel.app"]
     policy: Literal["fixed", "rule"] = "fixed"
     cold_start_difficulty: int = Field(default=3, ge=1, le=5)
     session_hours: int = Field(default=24, ge=1, le=168)
